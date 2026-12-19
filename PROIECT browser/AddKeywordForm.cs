@@ -11,27 +11,51 @@ namespace PROIECT_browser
 {
     public partial class AddKeywordForm : Form
     {
-        public string Keyword { get; private set; }
-        public AddKeywordForm()
+        private readonly IReadOnlyList<string> _existingKeywords;
+        public string Keyword { get; private set; } = string.Empty;
+        public AddKeywordForm(IReadOnlyList<string> existingKeywords)
         {
             InitializeComponent();
-            Keyword = string.Empty;
+            _existingKeywords = existingKeywords;
         }
 
         private void btnOk_Click(object sender, EventArgs e)
         {
-            string value = txtKeyword.Text.Trim();
+            string keyword = txtKeyword.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrEmpty(keyword))
             {
-                MessageBox.Show("Introdu un cuvânt-cheie.");
+                errorProvider1.SetError(txtKeyword, "Cuvantul nu poate fi gol.");
                 DialogResult = DialogResult.None;
                 return;
             }
 
-            Keyword = value;
+            if (keyword.Length > 64)
+            {
+                errorProvider1.SetError(txtKeyword, "Lungimea maxima este de 64 de caractere.");
+                DialogResult = DialogResult.None;
+                return;
+            }
+
+            for (int i = 0; i < _existingKeywords.Count; i++)
+            {
+                if (string.Equals(_existingKeywords[i], keyword, StringComparison.OrdinalIgnoreCase))
+                {
+                    errorProvider1.SetError(txtKeyword, "Acest cuvant exista deja.");
+                    DialogResult = DialogResult.None;
+                    return;
+                }
+            }
+
+            errorProvider1.SetError(txtKeyword, string.Empty);
+            Keyword = keyword;
             DialogResult = DialogResult.OK;
             Close();
+        }
+
+        private void txtKeyword_TextChanged(object sender, EventArgs e)
+        {
+            errorProvider1.SetError(txtKeyword, string.Empty);
         }
     }
 }

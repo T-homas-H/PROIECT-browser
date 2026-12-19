@@ -133,14 +133,14 @@
             // vizualiareToolStripMenuItem
             // 
             vizualiareToolStripMenuItem.Name = "vizualiareToolStripMenuItem";
-            vizualiareToolStripMenuItem.Size = new Size(224, 26);
+            vizualiareToolStripMenuItem.Size = new Size(160, 26);
             vizualiareToolStripMenuItem.Text = "Stergere:";
             vizualiareToolStripMenuItem.Click += vizualiareToolStripMenuItem_Click;
             // 
             // adaugareToolStripMenuItem
             // 
             adaugareToolStripMenuItem.Name = "adaugareToolStripMenuItem";
-            adaugareToolStripMenuItem.Size = new Size(224, 26);
+            adaugareToolStripMenuItem.Size = new Size(160, 26);
             adaugareToolStripMenuItem.Text = "Adaugare:";
             adaugareToolStripMenuItem.Click += adaugareToolStripMenuItem_Click;
             // 
@@ -154,7 +154,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Form1";
+            Text = "Browser";
             Load += Form1_Load;
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();

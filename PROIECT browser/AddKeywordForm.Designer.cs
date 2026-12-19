@@ -28,10 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             label1 = new Label();
             txtKeyword = new TextBox();
             btnOk = new Button();
             btnCancel = new Button();
+            errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -49,6 +52,7 @@
             txtKeyword.Name = "txtKeyword";
             txtKeyword.Size = new Size(125, 27);
             txtKeyword.TabIndex = 1;
+            txtKeyword.TextChanged += txtKeyword_TextChanged;
             // 
             // btnOk
             // 
@@ -71,6 +75,10 @@
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // AddKeywordForm
             // 
             AcceptButton = btnOk;
@@ -84,6 +92,7 @@
             Controls.Add(label1);
             Name = "AddKeywordForm";
             Text = "AddKeywordForm";
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -94,5 +103,6 @@
         private TextBox txtKeyword;
         private Button btnOk;
         private Button btnCancel;
+        private ErrorProvider errorProvider1;
     }
 }

@@ -96,6 +96,48 @@ namespace PROIECT_browser
             }
         }
 
+        private bool TryBuildValidUrl(string rawAddress, out string normalizedUrl, out string errorMessage)
+        {
+            normalizedUrl = string.Empty;
+            errorMessage = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(rawAddress))
+            {
+                errorMessage = "Introdu o adresa URL.";
+                return false;
+            }
+
+            string candidate = rawAddress.Trim();
+            bool hasHttps = candidate.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+            bool hasHttp = candidate.StartsWith("http://", StringComparison.OrdinalIgnoreCase);
+
+            if (hasHttps == false && hasHttp == false)
+            {
+                candidate = "https://" + candidate;
+            }
+
+            Uri? uriResult;
+            bool isValidUri = Uri.TryCreate(candidate, UriKind.Absolute, out uriResult);
+
+            if (isValidUri == false || uriResult == null)
+            {
+                errorMessage = "Adresa URL nu este valida.";
+                return false;
+            }
+
+            bool isHttpScheme = uriResult.Scheme == Uri.UriSchemeHttp;
+            bool isHttpsScheme = uriResult.Scheme == Uri.UriSchemeHttps;
+
+            if (isHttpScheme == false && isHttpsScheme == false)
+            {
+                errorMessage = "Sunt permise doar adresele http:// sau https://.";
+                return false;
+            }
+
+            normalizedUrl = uriResult.AbsoluteUri;
+            return true;
+        }
+
         private void NavigateFromAddressBar()
         {
             if (wvBrowser.CoreWebView2 == null)
@@ -103,23 +145,17 @@ namespace PROIECT_browser
                 return;
             }
 
-            string adresa = txtURL.Text.Trim();
+            string normalizedUrl;
+            string errorMessage;
+            bool isValid = TryBuildValidUrl(txtURL.Text, out normalizedUrl, out errorMessage);
 
-            if (string.IsNullOrWhiteSpace(adresa))
+            if (isValid == false)
             {
+                MessageBox.Show(errorMessage, "Adresa invalida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            bool areHttps = adresa.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
-            bool areHttp = adresa.StartsWith("http://", StringComparison.OrdinalIgnoreCase);
-
-            if (areHttps == false && areHttp == false)
-            {
-                adresa = "https://" + adresa;
-            }
-
-            wvBrowser.CoreWebView2.Navigate(adresa);
-
+            wvBrowser.CoreWebView2.Navigate(normalizedUrl);
         }
 
         private void txtURL_KeyDown(object sender, KeyEventArgs e)
@@ -131,7 +167,6 @@ namespace PROIECT_browser
             }
         }
 
-
         private void vizualiareToolStripMenuItem_Click(object sender, EventArgs e)
         {
             using (KeywordsForm dialog = new KeywordsForm(_blockedKeywords))
@@ -142,7 +177,7 @@ namespace PROIECT_browser
 
         private void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using (AddKeywordForm dialog = new AddKeywordForm())
+            using (AddKeywordForm dialog = new AddKeywordForm(_blockedKeywords))
             {
                 DialogResult result = dialog.ShowDialog(this);
 
@@ -151,10 +186,16 @@ namespace PROIECT_browser
                     return;
                 }
 
-                string newKeyword = dialog.Keyword;
+                string newKeyword = dialog.Keyword.Trim();
 
                 if (string.IsNullOrWhiteSpace(newKeyword))
                 {
+                    return;
+                }
+
+                if (newKeyword.Length > 64)
+                {
+                    MessageBox.Show("Cuvantul poate avea maximum 64 de caractere.");
                     return;
                 }
 
@@ -178,6 +219,5 @@ namespace PROIECT_browser
                 _blockedKeywords.Add(newKeyword);
             }
         }
-
     }
 }
