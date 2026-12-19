@@ -130,5 +130,6 @@ namespace PROIECT_browser
             "sixseven",
             "roblox"
         };
+        // am uitat sa adaug mesaj pentru etapa 1 asa ca scriu asta sa pot da commit iar
     }
 }
