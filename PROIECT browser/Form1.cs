@@ -3,6 +3,13 @@ namespace PROIECT_browser
     public partial class Form1 : Form
     {
         private const string HomeUrl = "https://www.google.com";
+        private readonly List<string> _blockedKeywords = new List<string>
+        {
+            "banana",
+            "sixseven",
+            "roblox"
+        };
+
         public Form1()
         {
             InitializeComponent();
@@ -36,7 +43,7 @@ namespace PROIECT_browser
 
         private void CoreWebView2_NavigationCompleted(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationCompletedEventArgs e)
         {
-            if(wvBrowser.CoreWebView2 == null)
+            if (wvBrowser.CoreWebView2 == null)
             {
                 return;
             }
@@ -62,7 +69,7 @@ namespace PROIECT_browser
                 if (containsKeyword)
                 {
                     e.Cancel = true;
-                    MessageBox.Show("Pagina blocată din cauza cuvântului: " + keyword);
+                    MessageBox.Show("Pagina blocata din cauza cuvantului: " + keyword);
                     return;
                 }
             }
@@ -124,12 +131,53 @@ namespace PROIECT_browser
             }
         }
 
-        private readonly List<string> _blockedKeywords = new List<string>
+
+        private void vizualiareToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            "banana",
-            "sixseven",
-            "roblox"
-        };
-        // am uitat sa adaug mesaj pentru etapa 1 asa ca scriu asta sa pot da commit iar
+            using (KeywordsForm dialog = new KeywordsForm(_blockedKeywords))
+            {
+                dialog.ShowDialog(this);
+            }
+        }
+
+        private void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (AddKeywordForm dialog = new AddKeywordForm())
+            {
+                DialogResult result = dialog.ShowDialog(this);
+
+                if (result != DialogResult.OK)
+                {
+                    return;
+                }
+
+                string newKeyword = dialog.Keyword;
+
+                if (string.IsNullOrWhiteSpace(newKeyword))
+                {
+                    return;
+                }
+
+                bool alreadyExists = false;
+
+                foreach (string keyword in _blockedKeywords)
+                {
+                    if (string.Equals(keyword, newKeyword, StringComparison.OrdinalIgnoreCase))
+                    {
+                        alreadyExists = true;
+                        break;
+                    }
+                }
+
+                if (alreadyExists)
+                {
+                    MessageBox.Show("Cuvantul exista deja in lista !!");
+                    return;
+                }
+
+                _blockedKeywords.Add(newKeyword);
+            }
+        }
+
     }
 }

@@ -36,15 +36,20 @@
             txtURL = new ToolStripTextBox();
             btnGO = new ToolStripButton();
             wvBrowser = new Microsoft.Web.WebView2.WinForms.WebView2();
+            menuStrip1 = new MenuStrip();
+            cuvinteInterziseToolStripMenuItem = new ToolStripMenuItem();
+            vizualiareToolStripMenuItem = new ToolStripMenuItem();
+            adaugareToolStripMenuItem = new ToolStripMenuItem();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)wvBrowser).BeginInit();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new Size(20, 20);
             toolStrip1.Items.AddRange(new ToolStripItem[] { btnBack, btnForw, btnHome, txtURL, btnGO });
-            toolStrip1.Location = new Point(0, 0);
+            toolStrip1.Location = new Point(0, 28);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new Size(891, 27);
             toolStrip1.TabIndex = 0;
@@ -102,11 +107,42 @@
             wvBrowser.CreationProperties = null;
             wvBrowser.DefaultBackgroundColor = Color.White;
             wvBrowser.Dock = DockStyle.Fill;
-            wvBrowser.Location = new Point(0, 27);
+            wvBrowser.Location = new Point(0, 55);
             wvBrowser.Name = "wvBrowser";
-            wvBrowser.Size = new Size(891, 423);
+            wvBrowser.Size = new Size(891, 395);
             wvBrowser.TabIndex = 1;
             wvBrowser.ZoomFactor = 1D;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { cuvinteInterziseToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(891, 28);
+            menuStrip1.TabIndex = 2;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // cuvinteInterziseToolStripMenuItem
+            // 
+            cuvinteInterziseToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { vizualiareToolStripMenuItem, adaugareToolStripMenuItem });
+            cuvinteInterziseToolStripMenuItem.Name = "cuvinteInterziseToolStripMenuItem";
+            cuvinteInterziseToolStripMenuItem.Size = new Size(134, 24);
+            cuvinteInterziseToolStripMenuItem.Text = "Cuvinte interzise:";
+            // 
+            // vizualiareToolStripMenuItem
+            // 
+            vizualiareToolStripMenuItem.Name = "vizualiareToolStripMenuItem";
+            vizualiareToolStripMenuItem.Size = new Size(224, 26);
+            vizualiareToolStripMenuItem.Text = "Stergere:";
+            vizualiareToolStripMenuItem.Click += vizualiareToolStripMenuItem_Click;
+            // 
+            // adaugareToolStripMenuItem
+            // 
+            adaugareToolStripMenuItem.Name = "adaugareToolStripMenuItem";
+            adaugareToolStripMenuItem.Size = new Size(224, 26);
+            adaugareToolStripMenuItem.Text = "Adaugare:";
+            adaugareToolStripMenuItem.Click += adaugareToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -115,12 +151,16 @@
             ClientSize = new Size(891, 450);
             Controls.Add(wvBrowser);
             Controls.Add(toolStrip1);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)wvBrowser).EndInit();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -134,5 +174,9 @@
         private ToolStripButton btnBack;
         private ToolStripButton btnForw;
         private ToolStripButton btnHome;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem cuvinteInterziseToolStripMenuItem;
+        private ToolStripMenuItem vizualiareToolStripMenuItem;
+        private ToolStripMenuItem adaugareToolStripMenuItem;
     }
 }
