@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace PROIECT_browser
 {
     public partial class Form1 : Form
@@ -35,6 +37,38 @@ namespace PROIECT_browser
 
         private async void Form1_Load(object sender, EventArgs e)
         {
+            try
+            {
+                string dbPath = Path.Combine(AppContext.BaseDirectory, "blocked.db");
+                KeywordRepository.Instance.Configure(dbPath);
+
+                await KeywordRepository.Instance.InitializeAsync();
+                List<string> savedKeywords = await KeywordRepository.Instance.GetAllAsync();
+
+                _blockedKeywords.Clear();
+
+                if (savedKeywords.Count == 0)
+                {
+                    string[] defaultKeywords = { "banana", "sixseven", "roblox" };
+                    foreach (string keyword in defaultKeywords)
+                    {
+                        await KeywordRepository.Instance.AddAsync(keyword);
+                    }
+
+                    savedKeywords = await KeywordRepository.Instance.GetAllAsync();
+                }
+
+                _blockedKeywords.AddRange(savedKeywords);
+            }
+            catch (Microsoft.Data.Sqlite.SqliteException ex)
+            {
+                MessageBox.Show(
+                    "Eroare la baza de date SQLite: " + ex.Message,
+                    "Eroare DB",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+
             await wvBrowser.EnsureCoreWebView2Async();
             wvBrowser.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
             wvBrowser.CoreWebView2.NavigationStarting += CoreWebView2_NavigationStarting;
@@ -175,7 +209,7 @@ namespace PROIECT_browser
             }
         }
 
-        private void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
         {
             using (AddKeywordForm dialog = new AddKeywordForm(_blockedKeywords))
             {
@@ -216,7 +250,28 @@ namespace PROIECT_browser
                     return;
                 }
 
-                _blockedKeywords.Add(newKeyword);
+                try
+                {
+                    bool added = await KeywordRepository.Instance.AddAsync(newKeyword);
+
+                    if (!added)
+                    {
+                        MessageBox.Show("Cuvantul exista deja in baza de date.");
+                        return;
+                    }
+
+                    _blockedKeywords.Clear();
+                    List<string> savedKeywords = await KeywordRepository.Instance.GetAllAsync();
+                    _blockedKeywords.AddRange(savedKeywords);
+                }
+                catch (Microsoft.Data.Sqlite.SqliteException ex)    
+                {
+                    MessageBox.Show(
+                        "Eroare la salvarea in baza de date: " + ex.Message,
+                        "Eroare DB",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
             }
         }
     }

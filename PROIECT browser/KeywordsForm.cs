@@ -33,7 +33,7 @@ namespace PROIECT_browser
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private async void btnDelete_Click(object sender, EventArgs e)
         {
             if (listKeywords.SelectedItem == null)
             {
@@ -42,6 +42,11 @@ namespace PROIECT_browser
             }
 
             string selectedKeyword = listKeywords.SelectedItem.ToString() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(selectedKeyword))
+            {
+                return;
+            }
 
             DialogResult confirm = MessageBox.Show(
                 "Esti sigur vrei sa stergi cuvantul \"" + selectedKeyword + "\"?",
@@ -54,8 +59,29 @@ namespace PROIECT_browser
                 return;
             }
 
-            _keywords.Remove(selectedKeyword);
-            LoadKeywords();
+            try
+            {
+                bool deleted = await KeywordRepository.Instance.DeleteAsync(selectedKeyword);
+
+                if (!deleted)
+                {
+                    MessageBox.Show("Cuvantul nu a fost gasit in baza de date.");
+                    return;
+                }
+
+                _keywords.RemoveAll(k =>
+                    string.Equals(k, selectedKeyword, StringComparison.OrdinalIgnoreCase));
+
+                LoadKeywords();
+            }
+            catch (Microsoft.Data.Sqlite.SqliteException ex)
+            {
+                MessageBox.Show(
+                    "Eroare la stergerea din baza de date: " + ex.Message,
+                    "Eroare DB",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }
