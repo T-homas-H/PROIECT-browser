@@ -40,6 +40,7 @@
             cuvinteInterziseToolStripMenuItem = new ToolStripMenuItem();
             vizualiareToolStripMenuItem = new ToolStripMenuItem();
             adaugareToolStripMenuItem = new ToolStripMenuItem();
+            jurnalBlocariToolStripMenuItem = new ToolStripMenuItem();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)wvBrowser).BeginInit();
             menuStrip1.SuspendLayout();
@@ -116,7 +117,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { cuvinteInterziseToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { cuvinteInterziseToolStripMenuItem, jurnalBlocariToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(891, 28);
@@ -143,6 +144,13 @@
             adaugareToolStripMenuItem.Size = new Size(160, 26);
             adaugareToolStripMenuItem.Text = "Adaugare:";
             adaugareToolStripMenuItem.Click += adaugareToolStripMenuItem_Click;
+            // 
+            // jurnalBlocariToolStripMenuItem
+            // 
+            jurnalBlocariToolStripMenuItem.Name = "jurnalBlocariToolStripMenuItem";
+            jurnalBlocariToolStripMenuItem.Size = new Size(114, 24);
+            jurnalBlocariToolStripMenuItem.Text = "Jurnal blocari:";
+            jurnalBlocariToolStripMenuItem.Click += jurnalBlocariToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -178,5 +186,6 @@
         private ToolStripMenuItem cuvinteInterziseToolStripMenuItem;
         private ToolStripMenuItem vizualiareToolStripMenuItem;
         private ToolStripMenuItem adaugareToolStripMenuItem;
+        private ToolStripMenuItem jurnalBlocariToolStripMenuItem;
     }
 }

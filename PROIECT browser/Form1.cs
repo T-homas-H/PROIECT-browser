@@ -42,6 +42,9 @@ namespace PROIECT_browser
                 string dbPath = Path.Combine(AppContext.BaseDirectory, "blocked.db");
                 KeywordRepository.Instance.Configure(dbPath);
 
+                BlockedLogRepository.Instance.Configure(dbPath);
+                await BlockedLogRepository.Instance.InitializeAsync();
+
                 await KeywordRepository.Instance.InitializeAsync();
                 List<string> savedKeywords = await KeywordRepository.Instance.GetAllAsync();
 
@@ -87,7 +90,7 @@ namespace PROIECT_browser
             txtURL.Text = wvBrowser.CoreWebView2.Source;
         }
 
-        private void CoreWebView2_NavigationStarting(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationStartingEventArgs e)
+        private async void CoreWebView2_NavigationStarting(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationStartingEventArgs e)
         {
             string uri = e.Uri;
 
@@ -103,6 +106,20 @@ namespace PROIECT_browser
                 if (containsKeyword)
                 {
                     e.Cancel = true;
+
+                    try
+                    {
+                        await BlockedLogRepository.Instance.LogAsync(uri, keyword);
+                    }
+                    catch (Microsoft.Data.Sqlite.SqliteException ex)
+                    {
+                        MessageBox.Show(
+                            "Eroare la salvarea in jurnalul de blocari: " + ex.Message,
+                            "Eroare DB",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    }
+
                     MessageBox.Show("Pagina blocata din cauza cuvantului: " + keyword);
                     return;
                 }
@@ -264,7 +281,7 @@ namespace PROIECT_browser
                     List<string> savedKeywords = await KeywordRepository.Instance.GetAllAsync();
                     _blockedKeywords.AddRange(savedKeywords);
                 }
-                catch (Microsoft.Data.Sqlite.SqliteException ex)    
+                catch (Microsoft.Data.Sqlite.SqliteException ex)
                 {
                     MessageBox.Show(
                         "Eroare la salvarea in baza de date: " + ex.Message,
@@ -273,6 +290,12 @@ namespace PROIECT_browser
                         MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void jurnalBlocariToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using BlockedLogsForm dialog = new BlockedLogsForm();
+            dialog.ShowDialog(this);
         }
     }
 }
